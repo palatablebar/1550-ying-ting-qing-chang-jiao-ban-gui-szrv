@@ -16,6 +16,7 @@ AI/ML · 传统ML · 中型
 | M6 | 排片分组 | 差异定位和外推审查 | `src/cinemaready/programming_mix/service.py` | `tests/test_programming_mix.py` |
 | M7 | 清场计划 | 硬规则与额度分配 | `src/cinemaready/usher_windows/service.py` | `tests/test_usher_windows.py` |
 | M8 | 开厅交接 | 单据及额度证据 | `src/cinemaready/hall_handover/service.py` | `tests/test_hall_handover.py` |
+| M9 | 当班公报 | 版本登记、关窗封存与可复算 | `src/cinemaready/duty_bulletin/service.py` | `tests/test_duty_bulletin.py`、`tests/test_bulletin_api.py` |
 
 ## 深度登记
 
@@ -30,3 +31,8 @@ AI/ML · 传统ML · 中型
 | TRAP-44 | 校准样本不足 | 分派前转人工判读并保留原因 | `src/cinemaready/slot_backcheck/service.py` | `tests/test_slot_backcheck.py::test_empty_calibration_requires_review` |
 | TRAP-53 | 单条推断与混批 | 复用冻结参数，各条估计完全一致 | `src/cinemaready/cleanup_trend/service.py` | `tests/test_cleanup_trend.py::test_input_batch_invariance` |
 | TRAP-54 | 特征版本与模型不配对 | 拒绝继续推断并要求重拟合 | `src/cinemaready/cleanup_trend/service.py` | `tests/test_cleanup_trend.py::test_mismatched_model_input_version_fails` |
+| TRAP-61 | 关窗后晚到改单 | 入站即按 `AFTER_CUTOFF` 隔离，采信集合与票据不被顶掉，回放逐单一致 | `src/cinemaready/duty_bulletin/service.py` | `tests/test_duty_bulletin.py::test_replay_is_reproducible_after_late_revision` |
+| TRAP-62 | 作废实绩污染历史版本 | 标记所有用过该实绩的版本并禁止再签发；重训剔除后产出干净新版 | `src/cinemaready/duty_bulletin/registry.py` | `tests/test_duty_bulletin.py::test_voided_training_actual_poisons_versions_but_not_new_retrain` |
+| TRAP-63 | 重训失败的回退选择 | 从新到旧只选未污染且校准齐全的旧版，全部不可用则暂停分派（409） | `src/cinemaready/duty_bulletin/service.py` | `tests/test_duty_bulletin.py::test_retrain_failure_falls_back_to_clean_old_version` |
+| TRAP-64 | 新估时配旧区间 | 特征、模型、校准在同一 `TrainingBundle` 内一次性切换；指纹不配套即拒绝 | `src/cinemaready/duty_bulletin/contracts.py` | `tests/test_duty_bulletin.py::test_feature_model_calibration_switch_atomically` |
+| TRAP-65 | 公报关窗后被改写 | 关窗时点只写一次，重复关窗或回溯工日拒绝；公报编号重复禁止覆盖 | `src/cinemaready/duty_bulletin/registry.py` | `tests/test_duty_bulletin.py::test_closed_bulletin_is_immutable` |

@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
   <script defer src="{{ url_for('static', filename='visual.js') }}"></script>
   <script defer src="{{ url_for('static', filename='desk.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='bulletin.js') }}"></script>
 </head>
 <body class="timeline" data-endpoint="{{ display.endpoint }}">
 <a class="skip" href="#main">跳到当班处置</a>
@@ -44,6 +45,23 @@
         <button type="submit" id="apply" disabled>复算安排</button>
       </form>
       <dl class="kpis" id="kpis" aria-label="本班摘要"></dl>
+      <section class="panel bulletin-board" aria-labelledby="bulletin-title">
+        <div class="panel-head">
+          <h2 id="bulletin-title">当班估时公报</h2>
+          <span class="measure-unit" id="bulletin-state">未签发</span>
+        </div>
+        <div class="bulletin-controls">
+          <label for="cutoff-day">关窗工日</label>
+          <input type="number" id="cutoff-day" min="1" max="3650" step="1" value="96">
+          <button type="button" class="ghost" id="bulletin-publish">签发当班估时</button>
+          <button type="button" class="ghost" id="bulletin-replay" disabled>回放复算</button>
+          <button type="button" class="ghost" id="bulletin-close" disabled>关窗封存</button>
+          <button type="button" class="ghost" id="bulletin-credential" disabled>下载对账凭证</button>
+        </div>
+        <div id="bulletin-evidence" class="table-scroll" aria-live="polite">
+          <p class="empty">签发后在此核对生效版本、采信实绩与晚到隔离</p>
+        </div>
+      </section>
       <div class="desk-grid">
 <section class="panel presentation" aria-labelledby="visual-title">
   <div class="panel-head"><h2 id="visual-title">{{ display.visual }}</h2><span class="measure-unit">{{ display.unit }}</span></div>

@@ -153,3 +153,9 @@ tr:hover td { background: var(--wash); }
   .timeline .track-meter { height: 22px; }
   .timeline .desk-grid { grid-template-areas: 'visual visual' 'evidence queue'; }
 }
+.bulletin-board { margin: var(--gap) 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--pad); }
+.bulletin-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.bulletin-controls input { width: 92px; font-family: var(--font-num); }
+.bulletin-board .table-scroll { max-height: 320px; overflow: auto; }
+.bulletin-board h3.inner-heading { color: var(--accent); margin: 14px 0 6px; }
+#bulletin-state[data-warning] { color: #f4b198; }

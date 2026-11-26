@@ -159,6 +159,12 @@ function showQueue() {
 function redraw(data) {
     ledger = data;
     if (focus === 'record') focus = 6;
+    if (currentBatch) {
+        window.__cinemareadyBatch = currentBatch;
+    } else if (!window.__cinemareadyBatch) {
+        fetch(endpoint+'/sample-batch').then(r => r.json())
+            .then(batch => { window.__cinemareadyBatch = batch; });
+    }
     byId('stamp').textContent = data.run_id;
     byId('capacity').value = data.capacity;
     byId('mode').value = data.mode;
@@ -245,6 +251,7 @@ byId('batch-file').addEventListener('change',async (event) => {
         const setting = {capacity:ledger?.capacity ?? 12,strategy:ledger?.mode ?? 'balanced'};
         const data = await requestResult('/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...custom,...setting})});
         currentBatch = custom;
+        window.dispatchEvent(new CustomEvent('cinemaready:batch',{detail:custom}));
         byId('source-label').textContent = file.name;
         byId('restore').hidden = false;
         redraw(data);
